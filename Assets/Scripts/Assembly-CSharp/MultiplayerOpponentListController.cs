@@ -2,8 +2,6 @@ using Glu.Plugins.ASocial;
 
 public class MultiplayerOpponentListController : GluiSimpleCollectionController
 {
-	public new MultiplayerOpponentsData dataSource;
-
 	public string dataFilter;
 
 	public override int dataCount
@@ -24,7 +22,23 @@ public class MultiplayerOpponentListController : GluiSimpleCollectionController
 
 	public override void ReloadData(object arg)
 	{
-		dataSource.Get_GluiData(dataFilter, null, null, out mData);
+		IGluiDataSource gluiDataSource = null;
+		if (dataSource != null)
+		{
+			gluiDataSource = (IGluiDataSource)dataSource.GetComponent(typeof(IGluiDataSource));
+		}
+		if (gluiDataSource == null)
+		{
+			gluiDataSource = (IGluiDataSource)base.gameObject.GetComponent(typeof(IGluiDataSource));
+		}
+		if (gluiDataSource != null)
+		{
+			gluiDataSource.Get_GluiData(dataFilter, null, null, out mData);
+		}
+		else
+		{
+			mData = new object[0];
+		}
 	}
 
 	public override object GetDataAtIndex(int index)

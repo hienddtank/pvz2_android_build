@@ -4401,9 +4401,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardPath: UI/Prefabs/Multiplayer/Card_Opponent
-  dataSource: {fileID: 0}
+  dataSource: {fileID: 1927759961188158}
   dataKey: 
-  dataSource: {fileID: 114574948464867225}
   dataFilter: OpponentsForSelectedCollectibleCard
 --- !u!114 &114721478886966715
 MonoBehaviour:
